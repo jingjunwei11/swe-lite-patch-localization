@@ -67,5 +67,6 @@ for i=1:4
     fprintf(fid,'%s\n',char([92 92]));
 end
 fclose(fid);
+table_rows(out);
 disp(version)
 end

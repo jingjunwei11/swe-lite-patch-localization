@@ -42,7 +42,7 @@ macOS 或 Linux，只需 Python 3.9 及以上，解压或克隆后在仓库目�
 
 `comparison.csv` 中 published 对定位指标为原文百分数，对 resolved 为原报告数量。reported_count 由原文的显示精度和该组样本数反推，要求解唯一。正差表示复现值较大。patch 指补丁头的文件路径，parsed 指按作者解析器实际产生修改区间的文件，search 指修补前的搜索结果。对比四种方法时统一用 patch。三个没有参考符号的任务在补丁比较中要求文件正确，搜索阶段严格遵循原计分脚本的空集规则。坐标对齐仅用于定位差异，不回填主结果。
 
-在 MATLAB R2024b 中进入仓库后运行 `plots`，或终端执行 `matlab -batch plots`，由结果 CSV 生成矢量 PDF 和 booktabs 表格行。也可在 Actions 中手动运行 Reproduce measurements and MATLAB figures 并下载 matlab-figures。
+在 MATLAB R2024b 中进入仓库后运行 `plots`，或终端执行 `matlab -batch plots`，由结果 CSV 生成两份矢量 PDF 和八份数值表的 booktabs 行。也可在 Actions 中手动运行 Reproduce measurements and MATLAB figures 并下载 matlab-figures。
 
 ## 文献及数据来源
 
