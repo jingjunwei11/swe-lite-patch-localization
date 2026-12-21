@@ -1,0 +1,6 @@
+model,n,file,function,line,resolved,recorded,nonempty,ranges
+SWE-agent,300,174,126,39,55,278,263,173
+Agentless,300,209,150,42,96,300,296,208
+RepoGraph,300,213,142,44,89,300,294,211
+OrcaLoca,300,239,178,66,123,300,299,239
+A0,300,206,144,47,82,300,292,204

@@ -1,0 +1,4 @@
+pandas==2.2.3
+pydantic==2.11.7
+numpy==2.0.2
+gdown==5.2.0
