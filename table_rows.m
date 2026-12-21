@@ -1,9 +1,11 @@
 function table_rows(out)
 % Numerical booktabs rows, kept separate from the typeset document.
-totals = readtable('results/totals.csv','TextType','string');
+totals = readtable('results/totals.csv','TextType','string','VariableNamingRule','preserve');
 c = readtable('results/comparison.csv','TextType','string');
 z = readtable('results/stages.csv','TextType','string');
-d = readtable('results/offsets.csv','TextType','string');
+opts = detectImportOptions('results/offsets.csv','TextType','string');
+opts = setvartype(opts,{'id','model','offsets'},'string');
+d = readtable('results/offsets.csv',opts);
 dates = ["2024-07-28","2024-10-28","2024-08-08","2025-01-13","2024-06-30"];
 models = ["SWE-agent","Agentless 1.5","RepoGraph","OrcaLoca","A0"];
 fid = start(out,"archive");
@@ -57,7 +59,8 @@ for i=1:numel(keys)
     v=d(d.id==keys(i) & d.model~="A0",:);
     assert(height(v)==4);
     offsets=split(string(v.offsets(1)),"|");
-    offsets=compose('%+d',str2double(offsets));
+    assert(all(isfinite(str2double(offsets))));
+    offsets=string(compose('%+d',str2double(offsets)));
     offsets(offsets=="+0")="0";
     key=extractAfter(keys(i),"__");
     key=replace(replace(key,"matplotlib-","Matplotlib-"),"sympy-","SymPy-");

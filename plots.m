@@ -2,7 +2,7 @@ function plots
 % MATLAB R2024b+. Run from this directory after python3 run.py.
 out = fullfile(pwd,'figures');
 if ~isfolder(out), mkdir(out); end
-T = readtable('results/totals.csv','TextType','string');
+T = readtable('results/totals.csv','TextType','string','VariableNamingRule','preserve');
 T = T(1:4,:);
 assert(isequal(T.model,["SWE-agent";"Agentless";"RepoGraph";"OrcaLoca"]));
 ink = [0.12 0.18 0.24]; teal = [0.01 0.40 0.41]; rust = [0.72 0.28 0.12];
